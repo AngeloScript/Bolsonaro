@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Solução - Documento Exclusivo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --verde-brasil: #009639;
+            --verde-escuro: #006b2a;
+            --amarelo-brasil: #FEDF00;
+            --amarelo-escuro: #d4b800;
+            --azul-brasil: #002776;
+            --azul-escuro: #001a54;
+            --branco: #ffffff;
+            --cinza-claro: #f8fafc;
+            --cinza-medio: #e2e8f0;
+            --vermelho: #dc2626;
+            --vermelho-escuro: #991b1b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--azul-brasil) 0%, var(--azul-escuro) 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, var(--branco) 0%, var(--cinza-claro) 100%);
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border: 3px solid var(--amarelo-brasil);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--verde-brasil) 0%, var(--amarelo-brasil) 50%, var(--azul-brasil) 100%);
+        }
+
+
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4); }
+            50% { transform: scale(1.02); box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5); }
+            100% { transform: scale(1); box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4); }
+        }
+
+        .header h1 {
+            font-size: 3.2em;
+            color: var(--azul-brasil);
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 1.4em;
+            color: var(--verde-escuro);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .discount-banner {
+            background: linear-gradient(135deg, var(--verde-brasil) 0%, var(--verde-escuro) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 10px 25px rgba(0, 150, 57, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+            border: 2px solid var(--amarelo-brasil);
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 10px 25px rgba(0, 150, 57, 0.3); }
+            to { box-shadow: 0 15px 35px rgba(0, 150, 57, 0.5); }
+        }
+
+        .discount-banner h3 {
+            font-size: 2.2em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            color: var(--amarelo-brasil);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .discount-banner p {
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .main-content {
+            background: linear-gradient(135deg, var(--branco) 0%, var(--cinza-claro) 100%);
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border: 2px solid var(--verde-brasil);
+        }
+
+        .flag-section {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--cinza-claro) 0%, var(--branco) 100%);
+            border-radius: 15px;
+            border: 3px solid var(--amarelo-brasil);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .flag-img {
+            max-width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--amarelo-brasil);
+        }
+
+        .patriot-quote {
+            background: linear-gradient(135deg, var(--azul-brasil) 0%, var(--azul-escuro) 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 39, 118, 0.4);
+            border: 3px solid var(--amarelo-brasil);
+        }
+
+        .patriot-quote h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: var(--amarelo-brasil);
+            font-weight: 800;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .patriot-quote p {
+            font-size: 1.5em;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .benefits {
+            background: linear-gradient(135deg, var(--verde-brasil) 0%, var(--verde-escuro) 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 20px 40px rgba(0, 150, 57, 0.4);
+            border: 3px solid var(--amarelo-brasil);
+        }
+
+        .benefits h2 {
+            font-size: 2.8em;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--amarelo-brasil);
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .benefit-item {
+            background: rgba(254, 223, 0, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            border-left: 5px solid var(--amarelo-brasil);
+            font-size: 1.2em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(254, 223, 0, 0.3);
+        }
+
+        .benefit-item:hover {
+            background: rgba(254, 223, 0, 0.25);
+            transform: translateX(5px);
+            border-left: 5px solid var(--branco);
+        }
+
+        .price-section {
+            background: linear-gradient(135deg, var(--branco) 0%, var(--cinza-claro) 100%);
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border: 4px solid var(--verde-brasil);
+            position: relative;
+        }
+
+        .price-section::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, var(--verde-brasil), var(--amarelo-brasil), var(--azul-brasil), var(--verde-brasil));
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .price-section h2 {
+            font-size: 3em;
+            color: var(--azul-brasil);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .price-comparison {
+            margin: 30px 0;
+        }
+
+        .old-price {
+            font-size: 2.5em;
+            color: #718096;
+            text-decoration: line-through;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .new-price {
+            font-size: 5em;
+            color: var(--vermelho);
+            font-weight: 900;
+            margin: 15px 0;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .savings {
+            background: linear-gradient(135deg, var(--verde-brasil) 0%, var(--verde-escuro) 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.4em;
+            font-weight: 700;
+            display: inline-block;
+            margin: 20px 0;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(0, 150, 57, 0.4);
+            border: 2px solid var(--amarelo-brasil);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--verde-brasil) 0%, var(--verde-escuro) 100%);
+            color: white;
+            padding: 25px 60px;
+            font-size: 2em;
+            border: 3px solid var(--amarelo-brasil);
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+            box-shadow: 0 15px 35px rgba(0, 150, 57, 0.4);
+            transition: all 0.3s ease;
+            margin: 25px 0;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+            animation: buttonPulse 3s ease-in-out infinite;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-brasil) 100%);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 45px rgba(0, 150, 57, 0.5);
+            border-color: var(--branco);
+        }
+
+        .urgency-timer {
+            background: linear-gradient(135deg, var(--vermelho) 0%, var(--vermelho-escuro) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 2px solid var(--amarelo-brasil);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3);
+        }
+
+        .guarantee {
+            background: linear-gradient(135deg, #f0fff4 0%, #e6fffa 100%);
+            border: 3px solid var(--verde-brasil);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 150, 57, 0.2);
+        }
+
+        .guarantee h3 {
+            color: var(--verde-brasil);
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .guarantee p {
+            font-size: 1.3em;
+            color: var(--verde-escuro);
+            font-weight: 500;
+        }
+
+        .eagle-section {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--cinza-claro) 0%, var(--branco) 100%);
+            border-radius: 15px;
+            border: 3px solid var(--azul-brasil);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            padding: 35px;
+            border-radius: 15px;
+            margin: 35px 0;
+            border-left: 5px solid var(--amarelo-escuro);
+            font-style: italic;
+            font-size: 1.4em;
+            color: var(--azul-escuro);
+            font-weight: 500;
+            border: 2px solid var(--amarelo-brasil);
+            box-shadow: 0 5px 15px rgba(254, 223, 0, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            background: linear-gradient(135deg, var(--azul-brasil) 0%, var(--azul-escuro) 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            margin-top: 40px;
+            box-shadow: 0 20px 40px rgba(0, 39, 118, 0.4);
+            border: 3px solid var(--amarelo-brasil);
+        }
+
+        .footer h2 {
+            color: var(--amarelo-brasil);
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer p {
+            font-size: 1.4em;
+            margin-top: 25px;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-size: 2.8em;
+            color: var(--azul-brasil);
+            text-align: center;
+            margin-bottom: 35px;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-text {
+            font-size: 1.5em;
+            text-align: center;
+            margin-bottom: 35px;
+            color: var(--azul-escuro);
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        .scarcity {
+            background: linear-gradient(135deg, var(--vermelho) 0%, var(--vermelho-escuro) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: 700;
+            font-size: 1.2em;
+            border: 2px solid var(--amarelo-brasil);
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .testimonials-section {
+            background: linear-gradient(135deg, var(--branco) 0%, var(--cinza-claro) 100%);
+            padding: 50px 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border: 2px solid var(--azul-brasil);
+        }
+
+        .testimonial-item {
+            background: linear-gradient(135deg, var(--azul-brasil) 0%, var(--azul-escuro) 100%);
+            color: white;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 15px;
+            border: 3px solid var(--amarelo-brasil);
+            box-shadow: 0 10px 25px rgba(0, 39, 118, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 39, 118, 0.4);
+        }
+
+        .testimonial-content p {
+            font-size: 1.3em;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: white;
+        }
+
+        .testimonial-author {
+            text-align: right;
+            color: var(--amarelo-brasil);
+            font-weight: 600;
+        }
+
+        .testimonial-author strong {
+            font-size: 1.2em;
+            color: var(--amarelo-brasil);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .testimonial-author span {
+            font-size: 1em;
+            color: rgba(254, 223, 0, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .new-price {
+                font-size: 4em;
+            }
+            
+            .cta-button {
+                font-size: 1.6em;
+                padding: 20px 40px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .header, .main-content, .benefits, .price-section {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>A Solução</h1>
+            <p class="subtitle">Documento Exclusivo Revela Estratégias Que Podem Mudar Tudo</p>
+        </div>
+
+        <div class="discount-banner">
+            <h3>🔥 OFERTA ESPECIAL PATRIOTA 🔥</h3>
+            <p>Por tempo limitado - Apenas para verdadeiros defensores da liberdade!</p>
+        </div>
+
+        <div class="flag-section">
+            <img src="bandeira_brasil.png" alt="Bandeira do Brasil" class="flag-img">
+        </div>
+
+        <div class="main-content">
+            <h2 class="section-title">A Verdade Que Muitos Tentam Esconder</h2>
+            
+            <p class="content-text">
+                Este <strong>documento</strong> revela informações que deixam qualquer patriota sem palavras. 
+                São <strong>10 estratégias detalhadas</strong> que podem garantir a liberdade do nosso presidente.
+            </p>
+
+            <div class="testimonial">
+                "Não é teoria, é a verdade que muitos tentam esconder. Se você é patriota e se preocupa 
+                com o futuro do nosso país, você PRECISA ver isso. É um conhecimento que vai mudar sua perspectiva."
+            </div>
+        </div>
+
+        <div class="patriot-quote">
+            <h2>🇧🇷 "ORDEM E PROGRESSO" 🇧🇷</h2>
+            <p>"A pátria não se discute, se ama!" - Este documento é para quem ama o Brasil acima de tudo!</p>
+        </div>
+
+        <div class="eagle-section">
+            <img src="aguia_liberdade.png" alt="Águia da Liberdade" class="flag-img">
+        </div>
+
+        <div class="benefits">
+            <h2>O Que Você Vai Descobrir:</h2>
+            
+            <div class="benefit-item">
+                ✅ <strong>Apelo Jurídico Internacional:</strong> Como organismos internacionais podem pressionar o Brasil
+            </div>
+            
+            <div class="benefit-item">
+                ✅ <strong>Mobilização Popular Massiva:</strong> Estratégias para unir milhões de patriotas
+            </div>
+            
+            <div class="benefit-item">
+                ✅ <strong>Defesa Legal Robusta:</strong> Argumentos jurídicos que podem derrubar as acusações
+            </div>
+            
+            <div class="benefit-item">
+                ✅ <strong>Pressão Política de Aliados:</strong> Como congressistas podem aprovar leis de anistia
+            </div>
+            
+            <div class="benefit-item">
+                ✅ <strong>6 Estratégias Adicionais:</strong> Soluções que você nem imaginava que existiam
+            </div>
+        </div>
+
+        <div class="testimonials-section">
+            <h2 style="font-size: 2.8em; text-align: center; margin-bottom: 40px; color: var(--azul-brasil); text-transform: uppercase; font-weight: 800; letter-spacing: 1px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);">
+                O Que Dizem Nossos Líderes Patriotas:
+            </h2>
+            
+            <div class="testimonial-item">
+                <div class="testimonial-content">
+                    <p>"Este documento é fundamental para todos os patriotas que defendem a liberdade e a democracia no Brasil. Estratégias essenciais para proteger nossos valores."</p>
+                    <div class="testimonial-author">
+                        <strong>- Nikolas Ferreira</strong><br>
+                        <span>Deputado Federal</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-item">
+                <div class="testimonial-content">
+                    <p>"Informações valiosas que todo brasileiro conservador precisa conhecer. Um material indispensável para entender os caminhos da justiça."</p>
+                    <div class="testimonial-author">
+                        <strong>- Eduardo Bolsonaro</strong><br>
+                        <span>Deputado Federal</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-item">
+                <div class="testimonial-content">
+                    <p>"Análise profunda e estratégica sobre os desafios políticos atuais. Leitura obrigatória para quem ama o Brasil acima de tudo."</p>
+                    <div class="testimonial-author">
+                        <strong>- Flávio Bolsonaro</strong><br>
+                        <span>Senador da República</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-item">
+                <div class="testimonial-content">
+                    <p>"Documento esclarecedor que apresenta soluções concretas para os desafios que enfrentamos. Conhecimento que fortalece nossa luta."</p>
+                    <div class="testimonial-author">
+                        <strong>- Carlos Bolsonaro</strong><br>
+                        <span>Vereador do Rio de Janeiro</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="urgency-timer">
+            ⏰ OFERTA POR TEMPO LIMITADO - NÃO PERCA ESTA OPORTUNIDADE! ⏰
+        </div>
+
+        <div class="price-section">
+            <h2>Acesso Exclusivo ao Documento</h2>
+            <p style="font-size: 1.6em; color: var(--verde-escuro); margin-bottom: 25px; font-weight: 600;">
+                Valor especial para patriotas brasileiros:
+            </p>
+            
+            <div class="price-comparison">
+                <div class="old-price">De R$ 69,90</div>
+                <div class="savings">VOCÊ ECONOMIZA R$ 50,00!</div>
+                <div class="new-price">R$ 19,90</div>
+            </div>
+
+            <div class="scarcity">
+                🚨 ÚLTIMAS UNIDADES DISPONÍVEIS! 🚨
+            </div>
+
+            <p style="font-size: 1.4em; color: var(--azul-escuro); margin-bottom: 35px; font-weight: 600;">
+                <strong>✅ Acesso imediato após o pagamento</strong><br>
+                <strong>✅ Download instantâneo</strong><br>
+                <strong>✅ Suporte 24h</strong>
+            </p>
+            
+            <a href="https://pay.cakto.com.br/rj75o6c_553704" class="cta-button" target="_blank">
+                🇧🇷 QUERO O DOCUMENTO AGORA 🇧🇷
+            </a>
+        </div>
+
+        <div class="guarantee">
+            <h3>🛡️ Garantia Total de 7 Dias</h3>
+            <p>
+                Se você não ficar completamente satisfeito com o conteúdo, 
+                devolvemos 100% do seu dinheiro em até 7 dias. Sem perguntas, sem burocracia!
+            </p>
+        </div>
+
+        <div style="text-align: center; margin: 50px 0; padding: 30px; background: linear-gradient(135deg, var(--cinza-claro) 0%, var(--branco) 100%); border-radius: 15px; border: 3px solid var(--verde-brasil); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);">
+            <img src="escudo_brasil.png" alt="Escudo do Brasil" style="max-width: 280px; height: auto; border-radius: 10px; border: 2px solid var(--amarelo-brasil);">
+        </div>
+
+        <div class="patriot-quote">
+            <h2>⚡ ÚLTIMA CHANCE ⚡</h2>
+            <p>Este documento pode ser retirado do ar a qualquer momento. Garante o seu AGORA!</p>
+        </div>
+
+        <div class="footer">
+            <h2>🇧🇷 COMPARTILHEM A LIBERDADE DO NOSSO PRESIDENTE 🇧🇷</h2>
+            <p>
+                O tempo é crucial. Cada minuto conta para o futuro do Brasil.
+            </p>
+            <a href="https://pay.cakto.com.br/rj75o6c_553704" class="cta-button" target="_blank" style="margin-top: 35px;">
+                🚨 QUERO ACESSAR O DOCUMENTO AGORA 🚨
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Contador regressivo simulado
+        function updateTimer() {
+            const timerElement = document.querySelector('.urgency-timer');
+            if (timerElement) {
+                let hours = Math.floor(Math.random() * 12) + 1;
+                let minutes = Math.floor(Math.random() * 60);
+                let seconds = Math.floor(Math.random() * 60);
+                
+                setInterval(() => {
+                    seconds--;
+                    if (seconds < 0) {
+                        seconds = 59;
+                        minutes--;
+                        if (minutes < 0) {
+                            minutes = 59;
+                            hours--;
+                            if (hours < 0) {
+                                hours = 23;
+                            }
+                        }
+                    }
+                    
+                    timerElement.innerHTML = `⏰ OFERTA EXPIRA EM: ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')} ⏰`;
+                }, 1000);
+            }
+        }
+
+        // Efeito de hover nos benefit items
+        document.querySelectorAll('.benefit-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(10px)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Inicializar timer
+        updateTimer();
+
+        // Efeito de scroll suave removido
+    </script>
+</body>
+</html>
+
